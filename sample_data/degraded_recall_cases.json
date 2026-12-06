@@ -1,0 +1,49 @@
+{
+  "scenario": "degraded_edge_cases",
+  "as_of_ts": 1775356800,
+  "buyer_standard": "eu_export",
+  "queries": [
+    {
+      "query_id": "Q-DEGRADED-EMPTY-AROMA",
+      "query_text": "明前 西湖 狮峰 栗香",
+      "aroma_vector": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      "relevant_lot_ids": ["TEA-LJ43-20260322-01"]
+    },
+    {
+      "query_id": "Q-DEGRADED-NO-RELEVANT",
+      "query_text": "大红袍 岩茶 焙火",
+      "aroma_vector": [0.10, 0.20, 0.0, 0.15, 0.0, 0.05, 0.30, 0.0, 0.85, 0.0, 0.20, 0.70],
+      "relevant_lot_ids": []
+    }
+  ],
+  "overlapping_bans": [
+    {
+      "ban_id": "BAN-OVERLAP-A",
+      "target_type": "LOT",
+      "target_id": "TEA-LJ43-20260322-01",
+      "origin_zone": "ZHEJIANG-XIHU-SHIFENG",
+      "warehouse_id": "WH-HZ-01",
+      "severity": "SAMPLE_PENDING_HOLD",
+      "priority": 60,
+      "reason_code": "SPOT_CHECK_A",
+      "effective_from": 1775000000,
+      "effective_until": 1775500000,
+      "lab_report_id": "LAB-OV-01"
+    },
+    {
+      "ban_id": "BAN-OVERLAP-B",
+      "target_type": "LOT",
+      "target_id": "TEA-LJ43-20260322-01",
+      "origin_zone": "ZHEJIANG-XIHU-SHIFENG",
+      "warehouse_id": "WH-HZ-01",
+      "severity": "REGIONAL_LOCKDOWN",
+      "priority": 80,
+      "reason_code": "ZONE_WEATHER_SEAL",
+      "effective_from": 1775200000,
+      "effective_until": 1775800000,
+      "lab_report_id": "LAB-OV-02"
+    }
+  ],
+  "extreme_raw_scores": [100000.0001, 100000.0002, 100000.0004, 100000.0003],
+  "constant_raw_scores": [42.5, 42.5, 42.5, 42.5]
+}

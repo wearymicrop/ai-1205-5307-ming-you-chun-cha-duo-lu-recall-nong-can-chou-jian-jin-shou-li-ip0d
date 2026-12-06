@@ -1,0 +1,60 @@
+{
+  "policy_version": "tea-recall-v2.4",
+  "bm25": {
+    "k1": 1.5,
+    "b": 0.75,
+    "field_weights": {
+      "cultivar": 2.4,
+      "origin_zone": 1.8,
+      "harvest_grade": 1.4,
+      "tasting_notes": 1.0
+    }
+  },
+  "aroma": {
+    "dimensions": [
+      "orchid_floral",
+      "chestnut_roast",
+      "fresh_bud",
+      "sweet_umami",
+      "bamboo_crisp",
+      "honey_nectar",
+      "mineral_spring",
+      "grassy_green",
+      "toast_nut",
+      "citrus_zest",
+      "astringency",
+      "broth_thickness"
+    ],
+    "min_cosine": 0.15
+  },
+  "fusion": {
+    "mode": "hybrid_calibrated_rrf",
+    "rrf_k": 60,
+    "bm25_weight": 0.55,
+    "aroma_weight": 0.45,
+    "welford_eps": 1e-8,
+    "softmax_temperature": 1.0,
+    "top_k": 10
+  },
+  "pesticide_limits_mg_kg": {
+    "domestic_standard": {
+      "chlorpyrifos": 0.10,
+      "acetamiprid": 10.0,
+      "imidacloprid": 0.50,
+      "glyphosate": 1.0,
+      "bifenthrin": 5.0
+    },
+    "eu_export": {
+      "chlorpyrifos": 0.01,
+      "acetamiprid": 0.05,
+      "imidacloprid": 0.05,
+      "glyphosate": 0.10,
+      "bifenthrin": 0.05
+    }
+  },
+  "debiasing": {
+    "position_eta": 0.75,
+    "propensity_floor": 0.08,
+    "clip_max_weight": 12.0
+  }
+}

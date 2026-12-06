@@ -1,0 +1,12 @@
+services:
+  tea-batch-recall:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "18407:8000"
+    environment:
+      TEA_RECALL_DB: /tmp/tea_recall_state.db
+      TEA_RECALL_POLICY: /app/configs/recall_policy.json
+      TEA_RECALL_PORT: "8000"
+    restart: unless-stopped

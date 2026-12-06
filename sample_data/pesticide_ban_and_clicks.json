@@ -1,0 +1,51 @@
+{
+  "ban_records": [
+    {
+      "ban_id": "BAN-2026-XIHU-01",
+      "target_type": "LOT",
+      "target_id": "TEA-QT-20260325-02",
+      "origin_zone": "ZHEJIANG-XIHU-MEIJIAWU",
+      "warehouse_id": "WH-HZ-02",
+      "severity": "CRITICAL_EXCEED",
+      "priority": 100,
+      "reason_code": "MRL_CHLORPYRIFOS_EXCEED",
+      "effective_from": 1774492800,
+      "effective_until": 1777084800,
+      "lab_report_id": "LAB-ZJ-20260326-884"
+    },
+    {
+      "ban_id": "BAN-2026-FUXI-02",
+      "target_type": "LOT",
+      "target_id": "TEA-HSMF-20260403-06",
+      "origin_zone": "ANHUI-HUANGSHAN-FUXI",
+      "warehouse_id": "WH-HF-02",
+      "severity": "CRITICAL_EXCEED",
+      "priority": 100,
+      "reason_code": "MRL_IMIDACLOPRID_EXCEED",
+      "effective_from": 1775270400,
+      "effective_until": 1777862400,
+      "lab_report_id": "LAB-AH-20260404-312"
+    },
+    {
+      "ban_id": "BAN-2026-ANJI-WARN-03",
+      "target_type": "WAREHOUSE",
+      "target_id": "WH-HZ-03",
+      "origin_zone": "ZHEJIANG-ANJI-XILONG",
+      "warehouse_id": "WH-HZ-03",
+      "severity": "SAMPLE_PENDING_HOLD",
+      "priority": 60,
+      "reason_code": "BATCH_SPOT_CHECK_PENDING",
+      "effective_from": 1774665600,
+      "effective_until": 1774838400,
+      "lab_report_id": "LAB-ZJ-20260328-110"
+    }
+  ],
+  "click_logs": [
+    {"lot_id": "TEA-LJ43-20260322-01", "position": 1, "impressions": 420, "clicks": 92, "orders": 28},
+    {"lot_id": "TEA-BLC-20260324-03", "position": 2, "impressions": 380, "clicks": 74, "orders": 22},
+    {"lot_id": "TEA-AJBC-20260328-04", "position": 3, "impressions": 310, "clicks": 58, "orders": 17},
+    {"lot_id": "TEA-TPHK-20260408-05", "position": 8, "impressions": 150, "clicks": 31, "orders": 16},
+    {"lot_id": "TEA-MDGL-20260320-08", "position": 10, "impressions": 120, "clicks": 29, "orders": 15},
+    {"lot_id": "TEA-XYMJ-20260401-07", "position": 5, "impressions": 260, "clicks": 38, "orders": 11}
+  ]
+}
