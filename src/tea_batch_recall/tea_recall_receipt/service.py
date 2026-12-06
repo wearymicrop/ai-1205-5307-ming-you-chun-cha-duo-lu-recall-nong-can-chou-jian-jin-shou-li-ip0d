@@ -16,9 +16,10 @@ DEFAULT_RECALL_STAGE_DAG: dict[str, tuple[str, ...]] = {
     "cultivar_bm25_lane": ("tea_rank_fuser",),
     "aroma_vec_lane": ("tea_rank_fuser",),
     "warehouse_ban_sync": ("tea_rank_fuser", "pesticide_hold_gate"),
-    "tea_rank_fuser": ("pesticide_hold_gate", "tea_recall_receipt"),
-    "pesticide_hold_gate": ("lot_click_debiaser", "tea_recall_receipt"),
+    "tea_rank_fuser": ("pesticide_hold_gate", "tea_recall_receipt", "spring_roster"),
+    "pesticide_hold_gate": ("lot_click_debiaser", "tea_recall_receipt", "spring_roster"),
     "lot_click_debiaser": ("tea_recall_receipt",),
+    "spring_roster": ("tea_recall_receipt",),
     "tea_recall_receipt": (),
 }
 
@@ -122,6 +123,11 @@ class TeaRecallReceiptService:
                 for b in request.blocked_lots
             ],
         }
+        if request.roster_audit is not None:
+            # Full spring-roster lineage: original candidates, fixed-capacity
+            # truncation range, capped backfill, fit-floor exclusions, and
+            # interception destinations under high-ban conditions.
+            body["roster_audit"] = request.roster_audit
         receipt_digest = compute_payload_digest(body)
         receipt_id = "RCP-" + receipt_digest[:12]
         self._store.save_receipt(

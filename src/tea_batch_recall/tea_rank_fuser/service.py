@@ -74,7 +74,9 @@ class TeaRankFuserService:
             )
 
         rows.sort(key=lambda r: (-float(r["fused_score"]), str(r["lot_id"])))
-        selected = rows[: max(0, int(request.top_k))]
+        # ``top_k <= 0`` means no capacity truncation: the roster/backfill stage
+        # needs the complete original ordering before its own fixed cut.
+        selected = rows if int(request.top_k) <= 0 else rows[: max(0, int(request.top_k))]
         probs = stable_softmax(
             [float(r["fused_score"]) for r in selected],
             temperature=request.softmax_temperature,

@@ -36,6 +36,18 @@
     "softmax_temperature": 1.0,
     "top_k": 10
   },
+  "spring_roster": {
+    "enabled": true,
+    "capacity": 6,
+    "target_size": 6,
+    "backfill_max": 3,
+    "min_fit_cosine": 0.42,
+    "fit_signal": "aroma_cosine",
+    "probability_temperature": 1.0,
+    "pool_top_k": 100,
+    "enable_fit_floor": true,
+    "strict_probability_sum": true
+  },
   "pesticide_limits_mg_kg": {
     "domestic_standard": {
       "chlorpyrifos": 0.10,

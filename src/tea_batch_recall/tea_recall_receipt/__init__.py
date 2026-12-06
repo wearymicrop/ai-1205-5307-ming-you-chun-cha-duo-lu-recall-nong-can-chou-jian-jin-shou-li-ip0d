@@ -5,6 +5,7 @@ from .contracts import (
     ReceiptReconcileOutcome,
     RecallAuditReceipt,
 )
+from .receipt_reconciler import build_pipeline_cache_key, detect_stage_cycle, verify_recall_conservation
 from .service import TeaRecallReceiptService
 
 __all__ = [
@@ -12,4 +13,7 @@ __all__ = [
     "ReceiptReconcileOutcome",
     "RecallAuditReceipt",
     "TeaRecallReceiptService",
+    "build_pipeline_cache_key",
+    "detect_stage_cycle",
+    "verify_recall_conservation",
 ]

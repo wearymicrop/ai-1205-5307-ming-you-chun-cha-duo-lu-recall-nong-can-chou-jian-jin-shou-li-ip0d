@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import Any
 
 from ..lot_click_debiaser.contracts import DebiasedLotScore
 from ..pesticide_hold_gate.contracts import BlockedLotRecord
@@ -23,6 +24,9 @@ class ReceiptBuildRequest:
     blocked_lots: tuple[BlockedLotRecord, ...]
     debiased_lots: tuple[DebiasedLotScore, ...]
     code_version: str = "0.1.0"
+    roster_audit: dict[str, Any] | None = None
+    """Optional spring-roster lineage audit (original pool, truncation scope,
+    backfill decisions, and interception destinations) embedded in the receipt."""
 
 
 @dataclass(frozen=True)

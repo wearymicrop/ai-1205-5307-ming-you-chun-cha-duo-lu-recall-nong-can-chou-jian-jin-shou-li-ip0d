@@ -22,6 +22,7 @@ ROUTE_MANIFEST: tuple[dict[str, str], ...] = (
     {"method": "POST", "path": "/api/recall/bm25", "module": "cultivar_bm25_lane", "summary": "Run sparse cultivar BM25 recall"},
     {"method": "POST", "path": "/api/recall/aroma", "module": "aroma_vec_lane", "summary": "Run dense aroma cosine similarity recall"},
     {"method": "POST", "path": "/api/recall/execute", "module": "tea_recall_receipt", "summary": "Run full 7-module recall, gate, debias, and receipt"},
+    {"method": "POST", "path": "/api/recall/roster", "module": "spring_roster", "summary": "Capacity truncation, capped fit-constrained backfill, strict-sum probabilities, roster audit"},
     {"method": "GET", "path": "/api/receipts", "module": "tea_recall_receipt", "summary": "List recent persisted recall reconciliation receipts"},
 )
 
@@ -96,6 +97,7 @@ class TeaRecallRouter:
             q_vec = body.get("query_vector")
             click_logs = body.get("click_logs")
             rel_ids = body.get("relevant_lot_ids")
+            roster_option = body.get("roster")
             res = self.pipeline.run_recall(
                 query_text=query_text,
                 as_of_ts=as_of_ts,
@@ -103,6 +105,26 @@ class TeaRecallRouter:
                 query_vector=q_vec,
                 click_logs=click_logs,
                 relevant_lot_ids=rel_ids,
+                roster=roster_option,
+            )
+            return HTTPStatus.OK, res
+
+        if method == "POST" and path in (
+            "/api/recall/roster",
+            "/api/recall/spring-roster",
+            "/api/roster/backfill",
+        ):
+            roster_option = body.get("roster_policy", body.get("roster", {}))
+            if roster_option is None:
+                roster_option = {}
+            if not isinstance(roster_option, dict):
+                return HTTPStatus.BAD_REQUEST, {"error": "ROSTER_POLICY_MUST_BE_OBJECT"}
+            res = self.pipeline.run_spring_roster(
+                query_text=str(body.get("query_text", "")),
+                as_of_ts=int(body.get("as_of_ts", 1775356800)),
+                buyer_standard=str(body.get("buyer_standard", "eu_export")),
+                query_vector=body.get("query_vector"),
+                roster_policy=roster_option,
             )
             return HTTPStatus.OK, res
 

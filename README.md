@@ -29,6 +29,14 @@ PYTHONPATH=src python3 -m tea_batch_recall.cli --db /tmp/tea_demo.db demo
 # 运行退化与边界场景演示（零范数向量、空相关集、重叠封仓、陈旧版本拒绝）
 PYTHONPATH=src python3 -m tea_batch_recall.cli --db /tmp/tea_deg.db degraded
 
+# 运行欧标高拦截下的容量截断 + 契合底线受限回补 + 严格概率 + 谱系审计场景
+PYTHONPATH=src python3 -m tea_batch_recall.cli --db /tmp/tea_roster.db roster
+# 可选覆盖：--capacity 6 --backfill-max 3 --min-fit-cosine 0.42 --standard eu_export
+
+# 春茶出榜回补 HTTP 接口（场景封仓需先 POST /api/bans/sync 或使用 roster CLI）
+curl -s -X POST http://127.0.0.1:8000/api/recall/roster -H 'Content-Type: application/json' \
+  -d '{"query_text":"明前 西湖 龙井 栗香","buyer_standard":"eu_export","as_of_ts":1775356800,"roster_policy":{"capacity":6,"backfill_max":3,"min_fit_cosine":0.42}}'
+
 # 启动容器化 HTTP 服务（映射宿主机 18407 端口）
 docker compose up --build -d
 curl -s http://127.0.0.1:18407/healthz

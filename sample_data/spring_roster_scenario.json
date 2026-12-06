@@ -1,0 +1,133 @@
+{
+  "scenario_set": "spring_roster_capacity_backfill_audit",
+  "catalog": "spring_roster_catalog.json",
+  "description": "EU spot-check / tea-warehouse seal raises interception; fixed pre-gate capacity truncation depletes front slots; capped fit-constrained backfill; strict-sum probabilities; lineage audit.",
+  "scenarios": [
+    {
+      "scenario_id": "EU_HIGH_INTERCEPTION_CAPPED_BACKFILL",
+      "description": "欧标抽检与茶仓封控下，前6固定容量窗口中4批被拦截；回补上限3且契合底线剔除香型长尾批，出榜5席、缺额1，审计保留原始候选/截断范围/拦截去向。",
+      "as_of_ts": 1775356800,
+      "buyer_standard": "eu_export",
+      "roster_policy": {
+        "capacity": 6,
+        "target_size": 6,
+        "backfill_max": 3,
+        "min_fit_cosine": 0.42,
+        "fit_signal": "aroma_cosine",
+        "probability_temperature": 1.0,
+        "pool_top_k": 100,
+        "enable_fit_floor": true,
+        "strict_probability_sum": true
+      },
+      "ban_records": [
+        {
+          "ban_id": "BAN-SPR-F1",
+          "target_type": "LOT",
+          "target_id": "TEA-SPR-F1",
+          "origin_zone": "ZHEJIANG-HANGZHOU-XIHU-SHIFENG",
+          "warehouse_id": "WH-R-01",
+          "severity": "CRITICAL_EXCEED",
+          "priority": 100,
+          "reason_code": "EU_SPOT_CHECK_CHLORPYRIFOS",
+          "effective_from": 1775000000,
+          "effective_until": 1776000000,
+          "lab_report_id": "LAB-SPR-2026-0401-01"
+        },
+        {
+          "ban_id": "BAN-SPR-WH4",
+          "target_type": "WAREHOUSE",
+          "target_id": "WH-R-04",
+          "origin_zone": "ZHEJIANG-HANGZHOU",
+          "warehouse_id": "WH-R-04",
+          "severity": "REGIONAL_LOCKDOWN",
+          "priority": 80,
+          "reason_code": "TEA_WAREHOUSE_SEAL",
+          "effective_from": 1775000000,
+          "effective_until": 1776000000,
+          "lab_report_id": "LAB-SPR-2026-0402-02"
+        }
+      ],
+      "query": {
+        "query_id": "Q-ROSTER-LONGJING-CHESTNUT",
+        "query_text": "明前 西湖 龙井 栗香 豆香 鲜爽",
+        "aroma_vector": [0.12, 0.95, 0.90, 0.72, 0.18, 0.10, 0.28, 0.12, 0.82, 0.05, 0.06, 0.55]
+      }
+    },
+    {
+      "scenario_id": "NO_QUALIFIED_LOT_PROBABILITY_ZERO",
+      "description": "全部候选所在茶仓被封控或触发欧标限值：无合格批次，出榜概率向量为空、总和严格归零，审计仍完整保留原始候选与拦截去向。",
+      "as_of_ts": 1775356800,
+      "buyer_standard": "eu_export",
+      "roster_policy": {
+        "capacity": 16,
+        "target_size": 16,
+        "backfill_max": 5,
+        "min_fit_cosine": 0.42,
+        "fit_signal": "aroma_cosine",
+        "probability_temperature": 1.0,
+        "pool_top_k": 100,
+        "enable_fit_floor": true,
+        "strict_probability_sum": true
+      },
+      "ban_records": [
+        {
+          "ban_id": "BAN-EMPTY-WH1",
+          "target_type": "WAREHOUSE",
+          "target_id": "WH-R-01",
+          "origin_zone": "ZHEJIANG",
+          "warehouse_id": "WH-R-01",
+          "severity": "REGIONAL_LOCKDOWN",
+          "priority": 80,
+          "reason_code": "TEA_WAREHOUSE_SEAL",
+          "effective_from": 1775000000,
+          "effective_until": 1776000000,
+          "lab_report_id": "LAB-EMPTY-WH1"
+        },
+        {
+          "ban_id": "BAN-EMPTY-WH2",
+          "target_type": "WAREHOUSE",
+          "target_id": "WH-R-02",
+          "origin_zone": "ZHEJIANG",
+          "warehouse_id": "WH-R-02",
+          "severity": "REGIONAL_LOCKDOWN",
+          "priority": 80,
+          "reason_code": "TEA_WAREHOUSE_SEAL",
+          "effective_from": 1775000000,
+          "effective_until": 1776000000,
+          "lab_report_id": "LAB-EMPTY-WH2"
+        },
+        {
+          "ban_id": "BAN-EMPTY-WH3",
+          "target_type": "WAREHOUSE",
+          "target_id": "WH-R-03",
+          "origin_zone": "CHINA-TEA-BELT",
+          "warehouse_id": "WH-R-03",
+          "severity": "REGIONAL_LOCKDOWN",
+          "priority": 80,
+          "reason_code": "TEA_WAREHOUSE_SEAL",
+          "effective_from": 1775000000,
+          "effective_until": 1776000000,
+          "lab_report_id": "LAB-EMPTY-WH3"
+        },
+        {
+          "ban_id": "BAN-EMPTY-WH4",
+          "target_type": "WAREHOUSE",
+          "target_id": "WH-R-04",
+          "origin_zone": "CHINA-TEA-BELT",
+          "warehouse_id": "WH-R-04",
+          "severity": "REGIONAL_LOCKDOWN",
+          "priority": 80,
+          "reason_code": "TEA_WAREHOUSE_SEAL",
+          "effective_from": 1775000000,
+          "effective_until": 1776000000,
+          "lab_report_id": "LAB-EMPTY-WH4"
+        }
+      ],
+      "query": {
+        "query_id": "Q-ROSTER-ALL-SEALED",
+        "query_text": "明前 西湖 龙井 栗香 豆香 鲜爽",
+        "aroma_vector": [0.12, 0.95, 0.90, 0.72, 0.18, 0.10, 0.28, 0.12, 0.82, 0.05, 0.06, 0.55]
+      }
+    }
+  ]
+}
